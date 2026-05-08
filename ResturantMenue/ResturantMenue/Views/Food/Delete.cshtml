@@ -1,0 +1,44 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+@model Food
+
+@{
+    ViewData["Title"] = "Delete Food";
+}
+
+<h2>Delete Food</h2>
+
+<h4>آیا مطمئن هستی احمد جان؟ 😢</h4>
+<p>این غذا ممکنه خیلیا رو خوشحال می‌کرد ها... ولی باشه، خودت می‌دونی 😏</p>
+
+<div>
+    <h3>@Model.Name</h3>
+
+    <dl class="row">
+        <dt class="col-sm-2">Name</dt>
+        <dd class="col-sm-10">@Model.Name</dd>
+
+        <dt class="col-sm-2">Price</dt>
+        <dd class="col-sm-10">@Model.Price</dd>
+
+        <dt class="col-sm-2">Category</dt>
+        <dd class="col-sm-10">@Model.Category?.Name</dd>
+    </dl>
+</div>
+
+<form asp-action="Delete">
+
+    @* برای امنیت *@
+    <input type="hidden" asp-for="Id" />
+
+    <button type="submit" class="btn btn-danger">
+        بله حذفش کن 😭
+    </button>
+
+    <a asp-action="Index" class="btn btn-secondary">
+        نه پشیمون شدم 😅
+    </a>
+</form>

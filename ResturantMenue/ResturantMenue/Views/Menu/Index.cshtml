@@ -1,0 +1,66 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+@model List<Category>
+
+<div class="container mt-5">
+
+    <h1 class="text-center mb-5">🍽 منوی رستوران</h1>
+
+
+   
+
+
+
+    @foreach (var category in Model)
+    {
+
+        <div class="mb-5">
+
+            <h2 class="border-bottom pb-2 mb-4">
+                @category.Name
+            </h2>
+
+            <div class="row">
+
+                @foreach (var food in category.Foods)
+                {
+                    <div class="col-md-4 mb-4">
+
+                        <div class="card shadow-sm h-100">
+
+                            <div class="card-body">
+
+                                <h5 class="card-title">
+                                    @food.Name
+                                </h5>
+
+                                <p class="card-text text-muted">
+                                    غذای خوشمزه از دسته @category.Name
+                                </p>
+
+                            </div>
+
+                            <div class="card-footer bg-white border-0">
+
+                                <strong class="text-success">
+                                    @food.Price تومان
+                                </strong>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+                }
+
+            </div>
+
+        </div>
+    }
+
+</div>
+
+

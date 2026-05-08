@@ -1,0 +1,47 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+@model Food
+
+<h2>Create Food</h2>
+
+<form asp-action="Create" enctype="multipart/form-data">
+
+    <div class="form-group">
+        <label>تصویر غذا</label>
+        <input type="file" name="imageFile" class="form-control" />
+    </div>
+
+
+
+    <div>
+        <label asp-for="Name"></label>
+        <input asp-for="Name" />
+    </div>
+
+    <div>
+        <label asp-for="Price"></label>
+        <input asp-for="Price" />
+    </div>
+
+    <div>
+        <label>Category</label>
+
+        <select asp-for="CategoryId">
+
+            @foreach (var category in ViewBag.Categories)
+            {
+                <option value="@category.Id">
+                    @category.Name
+                </option>
+            }
+
+        </select>
+
+    </div>
+
+    <button type="submit">Save</button>
+
+</form>
